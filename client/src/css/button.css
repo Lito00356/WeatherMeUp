@@ -10,4 +10,11 @@
     width: 2rem;
     height: 2rem;
   }
+
+  &.switch {
+    font-size: 0.75rem;
+    background-color: rgba(128, 128, 128, 0.178);
+    border-radius: 0.625rem;
+    padding: 0.25rem 0.5rem;
+  }
 }

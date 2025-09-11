@@ -23,18 +23,6 @@ export default function WeatherCard({ city, favorites, setFavorites, isFavorite 
     setFavorites((prev) => (prev.includes(city) ? prev.filter((c) => c !== city) : [...prev, city]));
   }
 
-  function extractTime() {
-    const localTime = data.location.localtime;
-    const splitLocalTime = localTime.split(" ");
-    let time = "";
-    splitLocalTime.forEach((element) => {
-      if (element.includes(":")) {
-        time = element;
-      }
-    });
-    return time;
-  }
-
   function extractUpdatedTime() {
     const updateTime = data.current.last_updated;
     const splitUpdateTime = updateTime.split(" ");
@@ -82,22 +70,26 @@ export default function WeatherCard({ city, favorites, setFavorites, isFavorite 
         <small className="small-info">Wind speed</small>
         <small className="small-info">Wind direction</small>
         <small className="small-info">Humidity</small>
-        <div className="">
+        <div className="wrapper flex-row center">
           <strong className="weather-card__display">{tempDisplay ? `${data.current.wind_kph}` : `${data.current.wind_mph}`}</strong>
           <small className="small-info">{tempDisplay ? `kmh` : `mph`}</small>
         </div>
         <strong>{data.current.wind_degree}°</strong>
         <strong>{data.current.humidity}% RH</strong>
       </div>
-      <div>
+      <div className="wrapper flex-col last">
         <h2 className="weather-card__title">{data.location.name}</h2>
         <span>{data.location.country}</span>
-        <small>{extractTime()}</small>
       </div>
-      <button className="button switch" onClick={setTemperatureDisplay}>
-        Switch to {tempDisplay ? "imperial" : "metric"}
-      </button>
-      <small>Last updated: {extractUpdatedTime()}h</small>
+      <div className="wrapper flex-row between">
+        <button className="button switch" onClick={setTemperatureDisplay}>
+          Switch to {tempDisplay ? "imperial" : "metric"}
+        </button>
+        <div>
+          <small className="small-info">Last updated: </small>
+          <small>{extractUpdatedTime()}h</small>
+        </div>
+      </div>
     </div>
   );
 }
