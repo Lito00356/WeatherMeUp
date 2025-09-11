@@ -1,7 +1,7 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import fetchWeather from "../queries/fetchdata";
-import { FavoriteWeather } from "./Fovorites";
+import { FavoriteWeather } from "./Favorites";
 
 function useFavorites() {
   const [favorites, setFavorites] = useState(() => {
@@ -17,7 +17,7 @@ function useFavorites() {
 }
 
 export default function Weather() {
-  const [city, setCity] = useState("London");
+  const [city, setCity] = useState("Gent");
   const { data, error, isLoading } = useQuery({
     queryKey: ["weather", city],
     queryFn: () => fetchWeather(city),
