@@ -1,9 +1,9 @@
 @import url("reset.css");
+@import url("root.css");
+@import url("weatherCard.css");
+@import url("icons.css");
+@import url("button.css");
 
 .body {
   background-color: red;
-}
-
-.star {
-  color: green;
 }

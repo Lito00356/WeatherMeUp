@@ -1,0 +1,5 @@
+.weather-card {
+  position: relative;
+  max-width: 15rem;
+  background-color: var(--primary);
+}

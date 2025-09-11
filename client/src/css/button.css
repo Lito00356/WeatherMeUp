@@ -1,0 +1,13 @@
+.button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+
+  &.favorites {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+  }
+}
