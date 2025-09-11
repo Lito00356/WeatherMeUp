@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import fetchWeather from "../queries/fetchdata";
+import WeatherCard from "./WeatherCard";
 
 export function FavoriteWeather({ city }) {
   const { data, error, isLoading } = useQuery({
@@ -14,11 +15,7 @@ export function FavoriteWeather({ city }) {
 
   return (
     <div>
-      <h3>{data.location.name}</h3>
-      <p>
-        {data.current.temp_c}°C, {data.current.condition.text}
-      </p>
-      <img src={data.current.condition.icon} alt={data.current.condition.text} />
+      <WeatherCard />
     </div>
   );
 }
