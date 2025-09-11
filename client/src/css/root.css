@@ -1,5 +1,6 @@
 :root {
-  --primary: grey;
+  --primary: rgba(79, 156, 245, 0.24);
   --secondary: green;
-  --text: black;
+  --text-primary: rgb(20, 20, 20);
+  --text-secondary: rgb(88, 88, 88);
 }

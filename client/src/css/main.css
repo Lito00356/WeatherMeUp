@@ -4,6 +4,7 @@
 @import url("icons.css");
 @import url("button.css");
 
-.body {
-  background-color: red;
+html {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  color: var(--text);
 }

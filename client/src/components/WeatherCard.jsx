@@ -64,19 +64,30 @@ export default function WeatherCard({ city, favorites, setFavorites, isFavorite 
           />
         </svg>
       </button>
-      <img src={data.current.condition.icon} alt={data.current.condition.text} />
-      <span>{data.current.condition.text}</span>
-      <div>
-        <div>
-          <span className="weather-card__display">{tempDisplay ? `${data.current.temp_c}°C ` : `${data.current.temp_f}°F `}</span>
-          <p>Feels like</p>
-          <span className="weather-card__display">{tempDisplay ? `${data.current.feelslike_c}°C ` : `${data.current.feelslike_f}°F `}</span>
-        </div>
+      <img className="weather-card__icon" src={data.current.condition.icon} alt={data.current.condition.text} />
+      <div className="wrapper flex-col">
+        <small className="small-info">Currently</small>
+        <span className="weather-card__icon-description">{data.current.condition.text}</span>
       </div>
       <div>
-        <span className="weather-card__display">{tempDisplay ? `${data.current.wind_kph} Kph ` : `${data.current.wind_mph} Mph `}</span>
-        <span>{data.current.wind_degree}°</span>
-        <span>{data.current.humidity}% RH</span>
+        <div className="wrapper flex-row">
+          <strong className="weather-card__temp">{tempDisplay ? `${data.current.temp_c}°C ` : `${data.current.temp_f}°F `}</strong>
+          <div className="weather-card__temp-feels">
+            <small className="small-info">Feels like</small>
+            <strong className="weather-card__temp">{tempDisplay ? `${data.current.feelslike_c}°C ` : `${data.current.feelslike_f}°F `}</strong>
+          </div>
+        </div>
+      </div>
+      <div className="wrapper grid">
+        <small className="small-info">Wind speed</small>
+        <small className="small-info">Wind direction</small>
+        <small className="small-info">Humidity</small>
+        <div className="">
+          <strong className="weather-card__display">{tempDisplay ? `${data.current.wind_kph}` : `${data.current.wind_mph}`}</strong>
+          <small className="small-info">{tempDisplay ? `kmh` : `mph`}</small>
+        </div>
+        <strong>{data.current.wind_degree}°</strong>
+        <strong>{data.current.humidity}% RH</strong>
       </div>
       <div>
         <h2 className="weather-card__title">{data.location.name}</h2>
