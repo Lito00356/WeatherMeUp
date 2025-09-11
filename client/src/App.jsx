@@ -19,17 +19,23 @@ export default function App() {
   const [favorites, setFavorites] = useFavorites();
 
   return (
-    <div>
-      <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" />
+    <div className="outlet">
+      <div className="wrapper flex-row">
+        <label className="small-info search-label">Search city</label>
+        <input className="search" value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" />
+      </div>
 
       <WeatherCard city={city} favorites={favorites} setFavorites={setFavorites} />
 
-      <div>
+      <div className="wrapper flex-col">
         <h2>Favorite Cities</h2>
         {favorites.length === 0 && <p>No favorites yet.</p>}
-        {favorites.map((favoriteCity) => (
-          <WeatherCard key={favoriteCity} city={favoriteCity} favorites={favorites} setFavorites={setFavorites} isFavorite={true} />
-        ))}
+
+        <div className="wrapper flex-row carousel">
+          {favorites.map((favoriteCity) => (
+            <WeatherCard key={favoriteCity} city={favoriteCity} favorites={favorites} setFavorites={setFavorites} isFavorite={true} />
+          ))}
+        </div>
       </div>
     </div>
   );

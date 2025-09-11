@@ -3,6 +3,7 @@
 @import url("weatherCard.css");
 @import url("icons.css");
 @import url("button.css");
+@import url("search.css");
 
 html {
   font-family: "Montserrat", Arial, Helvetica, sans-serif;
