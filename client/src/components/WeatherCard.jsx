@@ -23,6 +23,30 @@ export default function WeatherCard({ city, favorites, setFavorites, isFavorite 
     setFavorites((prev) => (prev.includes(city) ? prev.filter((c) => c !== city) : [...prev, city]));
   }
 
+  function extractTime() {
+    const localTime = data.location.localtime;
+    const splitLocalTime = localTime.split(" ");
+    let time = "";
+    splitLocalTime.forEach((element) => {
+      if (element.includes(":")) {
+        time = element;
+      }
+    });
+    return time;
+  }
+
+  function extractUpdatedTime() {
+    const updateTime = data.current.last_updated;
+    const splitUpdateTime = updateTime.split(" ");
+    let time = "";
+    splitUpdateTime.forEach((element) => {
+      if (element.includes(":")) {
+        time = element;
+      }
+    });
+    return time;
+  }
+
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
   if (!data) return null;
@@ -41,14 +65,28 @@ export default function WeatherCard({ city, favorites, setFavorites, isFavorite 
         </svg>
       </button>
       <img src={data.current.condition.icon} alt={data.current.condition.text} />
-      <p className="weather-card__display">
-        {tempDisplay ? `${data.current.temp_c}°C ` : `${data.current.temp_f}°F `}
-        {data.current.condition.text}
-      </p>
-      <h2 className="weather-card__title">{data.location.name}</h2>
+      <span>{data.current.condition.text}</span>
+      <div>
+        <div>
+          <span className="weather-card__display">{tempDisplay ? `${data.current.temp_c}°C ` : `${data.current.temp_f}°F `}</span>
+          <p>Feels like</p>
+          <span className="weather-card__display">{tempDisplay ? `${data.current.feelslike_c}°C ` : `${data.current.feelslike_f}°F `}</span>
+        </div>
+      </div>
+      <div>
+        <span className="weather-card__display">{tempDisplay ? `${data.current.wind_kph} Kph ` : `${data.current.wind_mph} Mph `}</span>
+        <span>{data.current.wind_degree}°</span>
+        <span>{data.current.humidity}% RH</span>
+      </div>
+      <div>
+        <h2 className="weather-card__title">{data.location.name}</h2>
+        <span>{data.location.country}</span>
+        <small>{extractTime()}</small>
+      </div>
       <button className="button switch" onClick={setTemperatureDisplay}>
-        Switch to
+        Switch to {tempDisplay ? "imperial" : "metric"}
       </button>
+      <small>Last updated: {extractUpdatedTime()}h</small>
     </div>
   );
 }
