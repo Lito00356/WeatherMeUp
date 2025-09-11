@@ -1,6 +1,7 @@
 :root {
   --primary: rgba(79, 156, 245, 0.24);
-  --secondary: green;
-  --text-primary: rgb(20, 20, 20);
+  --accent-primary: hsla(219, 100%, 83%, 0.397);
+  --accent-secondary: hsla(220, 11%, 15%, 0.664);
+  --text-primary: rgb(50, 50, 50);
   --text-secondary: rgb(88, 88, 88);
 }
