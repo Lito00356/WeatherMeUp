@@ -90,10 +90,10 @@ root/
    npm start
    ```
 
-3. Or alternitively you can stay in the root folder:
+3. Or alternitively you can stay in the root folder, this wil start both at the same time:
 
    ```
-   npm start
+   npm run dev
    ```
 
 4. Open your browser and navigate to `http://localhost:3000` to view the application.
