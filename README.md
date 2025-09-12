@@ -71,13 +71,13 @@ weather-app
    npm start
    ```
 
-3. Open your browser and navigate to `http://localhost:3000` to view the application.
+3. Or alternitively you can stay in the root folder:
 
-### Usage
+   ```
+   npm start
+   ```
 
-### Contributing
-
-Feel free to submit issues or pull requests if you have suggestions or improvements for the project.
+4. Open your browser and navigate to `http://localhost:3000` to view the application.
 
 ### License
 
