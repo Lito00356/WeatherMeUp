@@ -17,12 +17,21 @@ function useFavorites() {
 export default function App() {
   const [city, setCity] = useState("Gent");
   const [favorites, setFavorites] = useFavorites();
+  const [searchValue, setSearchValue] = useState("Gent");
+
+  function searchCity(e) {
+    e.preventDefault();
+    setCity(searchValue);
+  }
 
   return (
     <div className="outlet">
-      <div className="wrapper flex-row">
-        <label className="small-info">Search city</label>
-        <input className="search" value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" />
+      <div className="wrapper flex-row wrap">
+        <label className="small-info search-label">Search city</label>
+        <input className="search" value={searchValue} onChange={(e) => setSearchValue(e.target.value)} placeholder="City" />
+        <button className="button btn-search" onClick={(e) => searchCity(e)}>
+          Search
+        </button>
       </div>
 
       <WeatherCard city={city} favorites={favorites} setFavorites={setFavorites} />

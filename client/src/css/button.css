@@ -25,3 +25,8 @@
     scale: 1.025;
   }
 }
+
+.btn-search {
+  background-color: var(--accent-primary);
+  border-radius: 10px;
+}

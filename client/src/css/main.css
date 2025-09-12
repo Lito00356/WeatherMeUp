@@ -7,7 +7,6 @@
 
 html {
   font-family: "Montserrat", Arial, Helvetica, sans-serif;
-  color: var(--text);
 }
 
 .outlet {
@@ -19,4 +18,20 @@ html {
   align-items: center;
   margin: 0 auto;
   gap: 1rem;
+}
+
+.search-label::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background-color: var(--text-secondary);
+  bottom: 32px;
+  left: 0;
+
+  @media (min-width: 42rem) {
+    width: 57%;
+    bottom: 3px;
+    left: 4.3rem;
+  }
 }
