@@ -1,0 +1,8 @@
+.search {
+  border: none;
+
+  &:focus {
+    border: none;
+    outline: none;
+  }
+}

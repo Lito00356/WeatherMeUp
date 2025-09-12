@@ -1,9 +1,44 @@
-function App() {
+import { useEffect, useState } from "react";
+import WeatherCard from "./components/WeatherCard";
+
+function useFavorites() {
+  const [favorites, setFavorites] = useState(() => {
+    const stored = localStorage.getItem("favorites");
+    return stored ? JSON.parse(stored) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+  }, [favorites]);
+
+  return [favorites, setFavorites];
+}
+
+export default function App() {
+  const [city, setCity] = useState("Gent");
+  const [favorites, setFavorites] = useFavorites();
+
   return (
-    <div className="App">
-      <h1>Hello world!</h1>
+    <div className="outlet">
+      <div className="wrapper flex-row">
+        <label className="small-info">Search city</label>
+        <input className="search" value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" />
+      </div>
+
+      <WeatherCard city={city} favorites={favorites} setFavorites={setFavorites} />
+
+      <div className="wrapper flex-col">
+        <h2>Favorite Cities</h2>
+        {favorites.length === 0 && <p>No favorites yet.</p>}
+
+        <div className="carousel-wrapper">
+          <div className="wrapper flex-row carousel">
+            {favorites.map((favoriteCity) => (
+              <WeatherCard key={favoriteCity} city={favoriteCity} favorites={favorites} setFavorites={setFavorites} isFavorite={true} />
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
-
-export default App;

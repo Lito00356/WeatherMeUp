@@ -1,0 +1,16 @@
+.favorites-icon {
+  height: 2rem;
+  width: 2rem;
+  fill: none;
+  color: var(--accent-secondary);
+
+  &.favorite {
+    fill: hsl(54, 100%, 67%);
+    color: transparent;
+  }
+}
+
+.direction-icon {
+  width: 3.5;
+  height: 3.5rem;
+}
