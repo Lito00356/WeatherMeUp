@@ -5,24 +5,43 @@ This project is a weather application that allows users to view the current weat
 ## Project Structure
 
 ```
-weather-app
-├── client
-│   ├── public
-│   │   └── index.html
-│   └── src
-│       ├── App.jsx
-│       ├── components
-│       │   └── WeatherDisplay.jsx
-│       └── index.js
-├── server
-│   ├── controllers
-│   │   └── weatherController.js
-│   ├── routes
-│   │   └── weatherRoutes.js
-│   ├── app.js
-│   └── package.json
-├── package.json
-└── README.md
+root/
+│
+├── client/                # Frontend React application
+│   ├── public/            # Static assets (index.html, manifest)
+│   ├── src/
+│   │   ├── components/    # React UI components
+│   │   │   ├── Favorites.jsx
+│   │   │   ├── Search.jsx
+│   │   │   └── WeatherCard.jsx
+│   │   ├── css/           # CSS styles, modularized by concern
+│   │   │   ├── button.css
+│   │   │   ├── icons.css
+│   │   │   ├── main.css
+│   │   │   ├── reset.css
+│   │   │   ├── root.css
+│   │   │   ├── search.css
+│   │   │   └── weatherCard.css
+│   │   ├── queries/       # Data fetching logic
+│   │   │   └── fetchdata.jsx
+│   │   ├── App.jsx        # Main React component
+│   │   ├── index.js       # App entry point
+│   │   └── reportWebVitals.js # Performance metrics
+│   ├── package.json
+│   ├── package-lock.json
+│   └── README.md
+│
+├── server/                # Backend Node.js application
+│   ├── .env               # Environment variables
+│   ├── .env-defaults      # Default environment variables
+│   ├── index.js           # Server entry point
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── .gitignore
+│   └── README.md
+│
+├── .gitignore
+└── README.md              # (You are here)
 ```
 
 ## Getting Started
