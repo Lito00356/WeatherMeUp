@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import WeatherCard from "./components/WeatherCard";
+import Search from "./components/Search";
 
 function useFavorites() {
   const [favorites, setFavorites] = useState(() => {
@@ -17,13 +18,36 @@ function useFavorites() {
 export default function App() {
   const [city, setCity] = useState("Gent");
   const [favorites, setFavorites] = useFavorites();
+  const [searchValue, setSearchValue] = useState("Gent");
+  const [searchError, setSearchError] = useState("");
+
+  function searchCity(e) {
+    e.preventDefault();
+    setSearchError("");
+
+    if (!searchValue.trim()) {
+      setSearchError("Please enter a city name");
+      return;
+    }
+
+    if (searchValue.trim().length < 3) {
+      setSearchError("Please enter a valid city name");
+      return;
+    }
+    setCity(searchValue.trim());
+  }
 
   return (
     <div className="outlet">
-      <div className="wrapper flex-row">
-        <label className="small-info">Search city</label>
-        <input className="search" value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" />
+      <div className="wrapper flex-row wrap">
+        <Search searchValue={searchValue} setSearchValue={setSearchValue} onSearch={searchCity} />
       </div>
+      {searchError && (
+        <>
+          <span>Error</span>
+          <strong>{searchError}</strong>
+        </>
+      )}
 
       <WeatherCard city={city} favorites={favorites} setFavorites={setFavorites} />
 

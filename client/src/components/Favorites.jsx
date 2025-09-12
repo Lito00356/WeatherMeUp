@@ -13,9 +13,5 @@ export function FavoriteWeather({ city }) {
   if (error) return <div>Error loading {city}!</div>;
   if (!data) return null;
 
-  return (
-    <div>
-      <WeatherCard />
-    </div>
-  );
+  return <WeatherCard />;
 }
