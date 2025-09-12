@@ -19,10 +19,22 @@ export default function App() {
   const [city, setCity] = useState("Gent");
   const [favorites, setFavorites] = useFavorites();
   const [searchValue, setSearchValue] = useState("Gent");
+  const [searchError, setSearchError] = useState("");
 
   function searchCity(e) {
     e.preventDefault();
-    setCity(searchValue);
+    setSearchError("");
+
+    if (!searchValue.trim()) {
+      setSearchError("Please enter a city name");
+      return;
+    }
+
+    if (searchValue.trim().length < 3) {
+      setSearchError("Please enter a valid city name");
+      return;
+    }
+    setCity(searchValue.trim());
   }
 
   return (
@@ -30,6 +42,12 @@ export default function App() {
       <div className="wrapper flex-row wrap">
         <Search searchValue={searchValue} setSearchValue={setSearchValue} onSearch={searchCity} />
       </div>
+      {searchError && (
+        <>
+          <span>Error</span>
+          <strong>{searchError}</strong>
+        </>
+      )}
 
       <WeatherCard city={city} favorites={favorites} setFavorites={setFavorites} />
 
