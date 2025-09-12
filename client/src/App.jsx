@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import WeatherCard from "./components/WeatherCard";
+import Search from "./components/Search";
 
 function useFavorites() {
   const [favorites, setFavorites] = useState(() => {
@@ -27,11 +28,7 @@ export default function App() {
   return (
     <div className="outlet">
       <div className="wrapper flex-row wrap">
-        <label className="small-info search-label">Search city</label>
-        <input className="search" value={searchValue} onChange={(e) => setSearchValue(e.target.value)} placeholder="City" />
-        <button className="button btn-search" onClick={(e) => searchCity(e)}>
-          Search
-        </button>
+        <Search searchValue={searchValue} setSearchValue={setSearchValue} onSearch={searchCity} />
       </div>
 
       <WeatherCard city={city} favorites={favorites} setFavorites={setFavorites} />
