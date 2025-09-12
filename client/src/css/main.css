@@ -9,3 +9,14 @@ html {
   font-family: "Montserrat", Arial, Helvetica, sans-serif;
   color: var(--text);
 }
+
+.outlet {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  width: 100%;
+  max-width: 25rem;
+  align-items: center;
+  margin: 0 auto;
+  gap: 1rem;
+}

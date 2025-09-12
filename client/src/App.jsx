@@ -21,7 +21,7 @@ export default function App() {
   return (
     <div className="outlet">
       <div className="wrapper flex-row">
-        <label className="small-info search-label">Search city</label>
+        <label className="small-info">Search city</label>
         <input className="search" value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" />
       </div>
 
@@ -31,10 +31,12 @@ export default function App() {
         <h2>Favorite Cities</h2>
         {favorites.length === 0 && <p>No favorites yet.</p>}
 
-        <div className="wrapper flex-row carousel">
-          {favorites.map((favoriteCity) => (
-            <WeatherCard key={favoriteCity} city={favoriteCity} favorites={favorites} setFavorites={setFavorites} isFavorite={true} />
-          ))}
+        <div className="carousel-wrapper">
+          <div className="wrapper flex-row carousel">
+            {favorites.map((favoriteCity) => (
+              <WeatherCard key={favoriteCity} city={favoriteCity} favorites={favorites} setFavorites={setFavorites} isFavorite={true} />
+            ))}
+          </div>
         </div>
       </div>
     </div>
